@@ -1,0 +1,169 @@
+/* Pengaturan Dasar */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f4f8;
+}
+
+html {
+    /* Membuat scroll mulus saat klik link #mouse, #monitor, dll. */
+    scroll-behavior: smooth;
+}
+
+/* Header dan Navigasi */
+.header {
+    background-color: #007BFF;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+}
+.header h1 { margin: 0; }
+
+nav {
+    background-color: #333;
+    text-align: center;
+    padding: 10px;
+}
+nav a {
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    background-color: #555;
+    border-radius: 5px;
+}
+
+/* == PENGGUNAAN FLEXBOX 1: Layout Utama (Sidebar + Content) == */
+.container {
+    display: flex;         /* Mengaktifkan Flexbox */
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;             /* Jarak antar item (sidebar dan content) */
+}
+
+.sidebar {
+    flex-basis: 220px;     /* Lebar awal sidebar */
+    flex-shrink: 0;        /* Jangan biarkan sidebar mengecil */
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    /* Menyesuaikan tinggi sidebar agar sama dengan content jika content lebih panjang */
+    align-self: flex-start; 
+}
+.sidebar h3 {
+    border-bottom: 2px solid #f0f4f8;
+    padding-bottom: 10px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar li a {
+    text-decoration: none;
+    color: #007BFF;
+    display: block;
+    padding: 10px 5px;
+    border-radius: 5px;
+}
+.sidebar li a:hover {
+    background-color: #f0f4f8;
+}
+
+.content {
+    flex-grow: 1;          /* Biarkan content mengisi sisa ruang */
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* == PENGGUNAAN FLEXBOX 2: Katalog Produk == */
+.catalog-container {
+    display: flex;         /* Mengaktifkan Flexbox */
+    flex-wrap: wrap;       /* Izinkan item pindah ke baris baru jika tidak muat */
+    justify-content: center; /* Pusatkan item di tengah */
+    gap: 20px;             /* Jarak antar kartu produk */
+}
+
+/* Styling Kartu Produk */
+.product-card {
+    background-color: #fdfdfd;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: center;
+    padding: 15px;
+    
+    /* Ukuran item flex */
+    flex-basis: 200px;     /* Lebar dasar kartu */
+    flex-grow: 1;          /* Kartu bisa membesar jika ada ruang */
+    max-width: 250px;      /* Tapi jangan lebih besar dari 250px */
+}
+.product-card img {
+    max-width: 100%;
+    height: 150px;         /* Samakan tinggi gambar */
+    object-fit: cover;     /* Gambar akan menutupi area tanpa penyok */
+    border-radius: 5px;
+    background-color: #eee;
+}
+.product-card h3 {
+    font-size: 1.1em;
+    margin: 10px 0;
+    color: #333;
+}
+
+/* Styling Tombol */
+.btn-detail {
+    display: inline-block;
+    background-color: #007BFF;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.btn-detail:hover {
+    background-color: #0056b3;
+}
+
+/* Tombol "Beli" di bagian detail */
+.product-card button {
+    background-color: #28a745; /* Warna hijau untuk "Beli" */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+.product-card button:hover {
+    background-color: #218838;
+}
+
+/* Link "Kembali keatas" */
+.btn-top {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #007BFF;
+}
+
+/* Section (untuk link anchor) */
+section {
+    padding-top: 20px; /* Memberi jarak agar tidak terlalu mepet header */
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: white;
+    margin-top: 30px;
+}
